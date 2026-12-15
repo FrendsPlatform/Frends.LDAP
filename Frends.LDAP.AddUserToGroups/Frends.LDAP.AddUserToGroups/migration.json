@@ -17,6 +17,13 @@
         ]
       },
       {
+        "Version": "3.0.0",
+        "Description": "Added Options with ThrowErrorOnFailure enabled by default.",
+        "Migration": [
+          { "Type": "Set", "Target": "Options.ThrowErrorOnFailure", "Value": true }
+        ]
+      },
+      {
         "Version": "3.1.0",
         "Description": "Added Connection.IgnoreCertificates, defaulting to false.",
         "Migration": [

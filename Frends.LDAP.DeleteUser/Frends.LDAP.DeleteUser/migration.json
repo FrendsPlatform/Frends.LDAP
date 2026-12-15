@@ -3,6 +3,13 @@
     "Task": "Frends.LDAP.DeleteUser",
     "Migrations": [
       {
+        "Version": "2.0.0",
+        "Description": "Added Options with ThrowErrorOnFailure enabled by default.",
+        "Migration": [
+          { "Type": "Set", "Target": "Options.ThrowErrorOnFailure", "Value": true }
+        ]
+      },
+      {
         "Version": "2.1.0",
         "Description": "Added Connection.IgnoreCertificates, defaulting to false.",
         "Migration": [
