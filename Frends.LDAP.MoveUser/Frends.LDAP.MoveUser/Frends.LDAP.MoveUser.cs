@@ -80,7 +80,11 @@ public static class LDAP
 
     internal static LdapConnection CreateConnection(Connection connection, Options options)
     {
-        return new LdapConnection
+        var ldapOptions = new LdapConnectionOptions();
+        if (connection.IgnoreCertificates)
+            ldapOptions.ConfigureRemoteCertificateValidationCallback((sender, certificate, chain, errors) => true);
+
+        return new LdapConnection(ldapOptions)
         {
             SecureSocketLayer = connection.SecureSocketLayer,
             ConnectionTimeout = options.TimeoutSeconds * 1000,
