@@ -1,0 +1,14 @@
+[
+  {
+    "Task": "Frends.LDAP.UpdateUser",
+    "Migrations": [
+      {
+        "Version": "2.1.0",
+        "Description": "Added Connection.IgnoreCertificates, defaulting to false.",
+        "Migration": [
+          { "Type": "Set", "Target": "Connection.IgnoreCertificates", "Value": false }
+        ]
+      }
+    ]
+  }
+]
