@@ -33,7 +33,7 @@ public static class LDAP
             if (input?.GroupDistinguishedNames == null || input.GroupDistinguishedNames.Length == 0)
                 throw new Exception("AddUserToGroups error: GroupDistinguishedNames is required.");
 
-            using LdapConnection conn = LdapConnectionFactory.Create(connection);
+            using LdapConnection conn = new();
             try
             {
                 var defaultPort = connection.SecureSocketLayer ? 636 : 389;

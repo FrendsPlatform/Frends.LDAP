@@ -23,7 +23,7 @@ public static class LDAP
     /// <returns>object { bool Success, string CommonName, string Path, object Error { string Message, Exception AdditionalInfo } }</returns>
     public static Result DeleteUser([PropertyTab] Input input, [PropertyTab] Connection connection, [PropertyTab] Options options, CancellationToken cancellationToken)
     {
-        LdapConnection conn = LdapConnectionFactory.Create(connection);
+        LdapConnection conn = new();
 
         try
         {

@@ -39,7 +39,7 @@ public static class LDAP
         [PropertyTab] Options options,
         CancellationToken cancellationToken)
     {
-        LdapConnection conn = LdapConnectionFactory.Create(connection);
+        LdapConnection conn = new();
         var tlsStarted = false;
 
         try
