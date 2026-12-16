@@ -36,6 +36,13 @@ public class Connection
     public bool SecureSocketLayer { get; set; }
 
     /// <summary>
+    /// Ignore server certificate validation errors. Use only with servers you trust, for example with self-signed certificates.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool IgnoreCertificates { get; set; }
+
+    /// <summary>
     /// Upgrade the LDAP connection with StartTLS before sending credentials.
     /// Cannot be combined with SecureSocketLayer. The server certificate must be trusted by the Agent.
     /// </summary>

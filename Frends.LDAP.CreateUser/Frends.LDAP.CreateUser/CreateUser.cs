@@ -24,7 +24,7 @@ public static class LDAP
     /// <returns>object { bool Success, string CommonName, bool PasswordSet, string Path, object Error { string Message, Exception AdditionalInfo } }</returns>
     public static Result CreateUser([PropertyTab] Input input, [PropertyTab] Connection connection, [PropertyTab] Options options, CancellationToken cancellationToken)
     {
-        LdapConnection conn = new();
+        LdapConnection conn = LdapConnectionFactory.Create(connection);
 
         try
         {
