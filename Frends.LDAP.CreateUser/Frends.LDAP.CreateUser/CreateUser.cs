@@ -25,7 +25,7 @@ public static class LDAP
     public static Result CreateUser([PropertyTab] Input input, [PropertyTab] Connection connection, [PropertyTab] Options options, CancellationToken cancellationToken)
     {
         LdapConnection conn = LdapConnectionFactory.Create(connection);
-        
+
         try
         {
             if (string.IsNullOrWhiteSpace(connection.Host) || string.IsNullOrWhiteSpace(connection.User) || string.IsNullOrWhiteSpace(connection.Password))

@@ -35,7 +35,6 @@ public class Connection
     [DefaultValue(false)]
     public bool IgnoreCertificates { get; set; }
 
-
     /// <summary>
     /// Connection is protected by TLS.
     /// </summary>
