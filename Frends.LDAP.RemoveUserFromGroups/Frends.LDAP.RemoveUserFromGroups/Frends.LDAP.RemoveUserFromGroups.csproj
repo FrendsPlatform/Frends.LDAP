@@ -18,6 +18,7 @@
 	
   <ItemGroup>
 	  <Content Include="migration.json" PackagePath="/" Pack="true" />
+	  <InternalsVisibleTo Include="Frends.LDAP.RemoveUserFromGroups.Tests" />
 	  <AdditionalFiles Include="FrendsTaskMetadata.json" />
 	  <None Include="FrendsTaskMetadata.json" Pack="true" PackagePath="/">
 		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

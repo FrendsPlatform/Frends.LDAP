@@ -1,0 +1,121 @@
+#nullable enable
+using System;
+using System.Net;
+using System.Net.Security;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Threading.Tasks;
+using Frends.LDAP.AddUserToGroups.Definitions;
+using Frends.LDAP.AddUserToGroups.Helpers;
+using Novell.Directory.Ldap;
+using NUnit.Framework;
+
+namespace Frends.LDAP.AddUserToGroups.Tests;
+
+/// <summary>
+/// Verifies Connection.IgnoreCertificates against a local TLS listener that presents
+/// a self-signed certificate. No LDAP server or Docker is needed: the SSL handshake
+/// happens inside LdapConnection.Connect, before any LDAP traffic.
+/// </summary>
+[TestFixture]
+public class LdapConnectionFactoryTests
+{
+    [Test]
+    public void Create_IgnoreCertificatesTrue_AcceptsSelfSignedCertificate()
+    {
+        using var server = new SelfSignedTlsServer();
+        using var conn = CreateSslConnection(ignoreCertificates: true);
+
+        conn.Connect(IPAddress.Loopback.ToString(), server.Port);
+
+        Assert.That(conn.Connected, Is.True);
+    }
+
+    [Test]
+    public void Create_IgnoreCertificatesFalse_RejectsSelfSignedCertificate()
+    {
+        using var server = new SelfSignedTlsServer();
+        using var conn = CreateSslConnection(ignoreCertificates: false);
+
+        Exception? caught = null;
+        try
+        {
+            conn.Connect(IPAddress.Loopback.ToString(), server.Port);
+        }
+        catch (Exception ex)
+        {
+            caught = ex;
+        }
+
+        Assert.That(caught, Is.Not.Null, "Connect should fail when the self-signed certificate is not ignored.");
+        Assert.That(conn.Connected, Is.False);
+    }
+
+    private static LdapConnection CreateSslConnection(bool ignoreCertificates)
+    {
+        var connection = new Connection { SecureSocketLayer = true, IgnoreCertificates = ignoreCertificates };
+        var conn = LdapConnectionFactory.Create(connection);
+        conn.SecureSocketLayer = true;
+        return conn;
+    }
+
+    private sealed class SelfSignedTlsServer : IDisposable
+    {
+        private readonly X509Certificate2 certificate = CreateCertificate();
+        private readonly TcpListener listener = new(IPAddress.Loopback, 0);
+
+        public SelfSignedTlsServer()
+        {
+            listener.Start();
+            Port = ((IPEndPoint)listener.LocalEndpoint).Port;
+            _ = Task.Run(ServeOneClientAsync);
+        }
+
+        public int Port { get; }
+
+        public void Dispose()
+        {
+            listener.Stop();
+            certificate.Dispose();
+        }
+
+        private static X509Certificate2 CreateCertificate()
+        {
+            using var rsa = RSA.Create(2048);
+            var request = new CertificateRequest("CN=localhost", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+            request.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyEncipherment, false));
+            request.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension(new OidCollection { new Oid("1.3.6.1.5.5.7.3.1") }, false));
+
+            // Name matches the address used, so the only validation failure is the untrusted (self-signed) root.
+            var san = new SubjectAlternativeNameBuilder();
+            san.AddIpAddress(IPAddress.Loopback);
+            san.AddDnsName("localhost");
+            request.CertificateExtensions.Add(san.Build());
+
+            using var ephemeral = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
+
+            // Round-trip through PFX so the private key is usable by SslStream on every platform.
+            return X509CertificateLoader.LoadPkcs12(ephemeral.Export(X509ContentType.Pfx), null);
+        }
+
+        private async Task ServeOneClientAsync()
+        {
+            try
+            {
+                using var client = await listener.AcceptTcpClientAsync();
+                using var ssl = new SslStream(client.GetStream());
+                await ssl.AuthenticateAsServerAsync(certificate);
+
+                var buffer = new byte[1024];
+                while (await ssl.ReadAsync(buffer) > 0)
+                {
+                }
+            }
+            catch (Exception)
+            {
+                // Expected when the client rejects the certificate or the listener is stopped.
+            }
+        }
+    }
+}

@@ -7,11 +7,11 @@ internal static class LdapConnectionFactory
 {
     internal static LdapConnection Create(Connection connection, Options options)
     {
-        var options = new LdapConnectionOptions();
+        var ldapOptions = new LdapConnectionOptions();
         if (connection?.IgnoreCertificates == true)
-            options.ConfigureRemoteCertificateValidationCallback((sender, certificate, chain, errors) => true);
+            ldapOptions.ConfigureRemoteCertificateValidationCallback((sender, certificate, chain, errors) => true);
 
-        return new LdapConnection(options)
+        return new LdapConnection(ldapOptions)
         {
             SecureSocketLayer = connection.SecureSocketLayer,
             ConnectionTimeout = options.TimeoutSeconds * 1000,
@@ -19,7 +19,7 @@ internal static class LdapConnectionFactory
             {
                 TimeLimit = options.TimeoutSeconds * 1000,
                 ReferralFollowing = false,
-            }
+            },
         };
     }
 }

@@ -35,7 +35,7 @@ internal class FunctionalTests : TestBase
         connection.SecureSocketLayer = ssl;
         var options = new Options { TimeoutSeconds = 17 };
 
-        using var configuredClient = LDAP.CreateConnection(connection, options);
+        using var configuredClient = LdapConnectionFactory.Create(connection, options);
 
         Assert.That(configuredClient.SecureSocketLayer, Is.EqualTo(ssl));
         Assert.That(configuredClient.ConnectionTimeout, Is.EqualTo(17000));
