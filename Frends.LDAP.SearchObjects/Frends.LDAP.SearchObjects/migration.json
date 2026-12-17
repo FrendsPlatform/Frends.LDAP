@@ -4,7 +4,7 @@
     "Migrations": [
       {
         "Version": "5.0.0",
-        "Description": "Moved ThrowExceptionOnError from Connection to Options.ThrowErrorOnFailure.",
+        "Description": "This breaking change cannot be migrated, since breaking change is affecting the Result object. HandleLDAPError cannot be migrated automatically.",
         "Migration": []
       }
     ]
