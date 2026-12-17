@@ -3,6 +3,20 @@
     "Task": "Frends.LDAP.AddUserToGroups",
     "Migrations": [
       {
+        "Version": "2.0.0",
+        "Description": "Support multiple group assignment",
+        "Migration": [
+          {
+            "Type": "RegexMap",
+            "Source": "Input.GroupDistinguishedNames",
+            "Target": "Input.GroupDistinguishedNames",
+            "Maps": {
+              "(.*)": "[\"$1\"]"
+            }
+          }
+        ]
+      },
+      {
         "Version": "3.0.0",
         "Description": "This breaking change cannot be migrated, since breaking change is affecting the Result object.",
         "Migration": []
