@@ -8,6 +8,9 @@
 - Task now targets .NET 10 (in addition to .NET 8).
 - Added missing migration.json file
 
+### Changed
+- Clarified the `IgnoreCertificates` description: use it only with servers you trust.
+
 ## [5.0.0] - 2026-10-27
 ### Changed
 - Task now targets .NET 8.
