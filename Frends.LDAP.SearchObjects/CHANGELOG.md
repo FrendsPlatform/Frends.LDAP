@@ -5,6 +5,7 @@
 - This package adds migration file (migration.json) for automatic migration. At the time of writing, this Frends feature is not available and will be added in a future Frends release.
 
 ### Added
+- Task now targets .NET 10 (in addition to .NET 8).
 - Added missing migration.json file
 
 ## [5.0.0] - 2026-10-27

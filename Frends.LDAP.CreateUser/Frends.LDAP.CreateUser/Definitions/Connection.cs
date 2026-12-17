@@ -27,6 +27,13 @@ public class Connection
     /// </summary>
     /// <example>true</example>
     public bool SecureSocketLayer { get; set; }
+    
+    /// <summary>
+    /// Ignore server certificate validation errors.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool IgnoreCertificates { get; set; }
 
     /// <summary>
     /// Connection is protected by TLS.
