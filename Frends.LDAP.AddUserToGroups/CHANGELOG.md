@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0] - 2026-12-17
+### Important
+- This package adds migration file (migration.json) for automatic migration. At the time of writing, this Frends feature is not available and will be added in a future Frends release.
+
+### Added
+- Added missing migration.json file
+
 ## [3.0.0] - 2026-10-27
 ### Changed
 - Task now requires the new `Options` parameter with `ThrowErrorOnFailure` and `ErrorMessageOnFailure` properties. By default the Task still throws on failure.

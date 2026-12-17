@@ -3,32 +3,9 @@
     "Task": "Frends.LDAP.AddUserToGroups",
     "Migrations": [
       {
-        "Version": "2.0.0",
-        "Description": "Support multiple group assignment",
-        "Migration": [
-          {
-            "Type": "RegexMap",
-            "Source": "Input.GroupDistinguishedNames",
-            "Target": "Input.GroupDistinguishedNames",
-            "Maps": {
-              "(.*)": "[\"$1\"]"
-            }
-          }
-        ]
-      },
-      {
         "Version": "3.0.0",
-        "Description": "Added Options with ThrowErrorOnFailure enabled by default.",
-        "Migration": [
-          { "Type": "Set", "Target": "Options.ThrowErrorOnFailure", "Value": true }
-        ]
-      },
-      {
-        "Version": "3.1.0",
-        "Description": "Added Connection.IgnoreCertificates, defaulting to false.",
-        "Migration": [
-          { "Type": "Set", "Target": "Connection.IgnoreCertificates", "Value": false }
-        ]
+        "Description": "This breaking change cannot be migrated, since breaking change is affecting the Result object.",
+        "Migration": []
       }
     ]
   }
