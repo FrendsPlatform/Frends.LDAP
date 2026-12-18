@@ -37,7 +37,7 @@ public static class LDAP
                 ? (connection.SecureSocketLayer ? LdapConnection.DefaultSslPort : LdapConnection.DefaultPort)
                 : connection.Port;
 
-            using var client = CreateConnection(connection, options);
+            using LdapConnection client = LdapConnectionFactory.Create(connection, options);
             cancellationToken.ThrowIfCancellationRequested();
             client.Connect(connection.Host, port);
 
@@ -76,19 +76,5 @@ public static class LDAP
         {
             return ex.Handle(options);
         }
-    }
-
-    internal static LdapConnection CreateConnection(Connection connection, Options options)
-    {
-        return new LdapConnection
-        {
-            SecureSocketLayer = connection.SecureSocketLayer,
-            ConnectionTimeout = options.TimeoutSeconds * 1000,
-            Constraints = new LdapConstraints
-            {
-                TimeLimit = options.TimeoutSeconds * 1000,
-                ReferralFollowing = false,
-            },
-        };
     }
 }

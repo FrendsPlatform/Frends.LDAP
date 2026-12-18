@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Frends.LDAP.MoveUser.Definitions;
+using Frends.LDAP.MoveUser.Helpers;
 using Novell.Directory.Ldap;
 using NUnit.Framework;
 
@@ -47,7 +48,7 @@ internal class IntegrationTests
             User = "uid=admin,ou=system",
             Password = "secret",
         };
-        admin = LDAP.CreateConnection(connection, new Options { TimeoutSeconds = 5 });
+        admin = LdapConnectionFactory.Create(connection, new Options { TimeoutSeconds = 5 });
         admin.Connect(connection.Host, connection.Port);
         admin.Bind(connection.User, connection.Password);
 

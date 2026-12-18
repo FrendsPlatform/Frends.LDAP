@@ -1,0 +1,12 @@
+[
+  {
+    "Task": "Frends.LDAP.UpdateUser",
+    "Migrations": [
+      {
+        "Version": "2.0.0",
+        "Description": "This breaking change cannot be migrated, since breaking change is affecting the Result object.",
+        "Migration": []
+      }
+    ]
+  }
+]

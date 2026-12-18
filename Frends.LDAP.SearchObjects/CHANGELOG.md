@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.1.0] - 2026-12-17
+### Important
+- This package adds migration file (migration.json) for automatic migration. At the time of writing, this Frends feature is not available and will be added in a future Frends release.
+
+### Added
+- Task now targets .NET 10 (in addition to .NET 8).
+- Added missing migration.json file
+
+### Changed
+- Clarified the `IgnoreCertificates` description: use it only with servers you trust.
+
 ## [5.0.0] - 2026-10-27
 ### Changed
 - Task now targets .NET 8.

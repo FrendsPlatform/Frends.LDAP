@@ -23,7 +23,7 @@ public static class LDAP
     /// <returns>object { bool Success, string UserDistinguishedName, string GroupDistinguishedName, object Error { string Message, Exception AdditionalInfo } }</returns>
     public static Result RemoveUserFromGroups([PropertyTab] Input input, [PropertyTab] Connection connection, [PropertyTab] Options options, CancellationToken cancellationToken)
     {
-        LdapConnection conn = new();
+        LdapConnection conn = LdapConnectionFactory.Create(connection);
 
         try
         {

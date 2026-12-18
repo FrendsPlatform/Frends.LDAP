@@ -29,6 +29,13 @@ public class Connection
     public bool SecureSocketLayer { get; set; }
 
     /// <summary>
+    /// Ignore server certificate validation errors. Use only with servers you trust, for example with self-signed certificates.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool IgnoreCertificates { get; set; }
+
+    /// <summary>
     /// Connection is protected by TLS.
     /// </summary>
     /// <example>true</example>

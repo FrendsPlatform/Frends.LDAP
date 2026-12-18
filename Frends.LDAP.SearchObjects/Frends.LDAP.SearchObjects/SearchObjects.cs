@@ -41,12 +41,7 @@ public static class LDAP
             if (input.MsLimit < 0)
                 throw new ArgumentException("MsLimit must be a non-negative value (0 for no limit).");
 
-            LdapConnectionOptions ldco = new LdapConnectionOptions();
-
             var encoding = GetEncoding(input.ContentEncoding, input.ContentEncodingString, input.EnableBom);
-
-            if (connection.IgnoreCertificates)
-                ldco.ConfigureRemoteCertificateValidationCallback((sender, certificate, chain, errors) => true);
 
             var defaultPort = connection.SecureSocketLayer ? 636 : 389;
             var atr = new List<string>();
@@ -82,7 +77,7 @@ public static class LDAP
                     throw new ArgumentException($"Unsupported LDAP protocol version. {connection.LDAPProtocolVersion}");
             }
 
-            using var conn = new LdapConnection(ldco);
+            using var conn = LdapConnectionFactory.Create(connection);
             conn.SecureSocketLayer = connection.SecureSocketLayer;
             conn.Connect(connection.Host, connection.Port == 0 ? defaultPort : connection.Port);
 
