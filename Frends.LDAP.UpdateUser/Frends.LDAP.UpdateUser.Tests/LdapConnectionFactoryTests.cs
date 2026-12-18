@@ -96,7 +96,11 @@ public class LdapConnectionFactoryTests
             using var ephemeral = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddHours(1));
 
             // Round-trip through PFX so the private key is usable by SslStream on every platform.
+#if NET9_0_OR_GREATER
             return X509CertificateLoader.LoadPkcs12(ephemeral.Export(X509ContentType.Pfx), null);
+#else
+            return new X509Certificate2(ephemeral.Export(X509ContentType.Pfx));
+#endif
         }
 
         private async Task ServeOneClientAsync()
