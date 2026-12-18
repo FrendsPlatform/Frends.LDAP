@@ -1,4 +1,4 @@
-﻿namespace Frends.LDAP.MoveUser.Definitions;
+namespace Frends.LDAP.MoveUser.Definitions;
 
 /// <summary>
 /// Result of the task.
