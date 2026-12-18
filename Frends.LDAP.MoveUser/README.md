@@ -2,7 +2,7 @@
 
 Moves a user to another distinguished name on the same LDAP server and domain.
 
-[![MoveUser_build](https://github.com/FrendsPlatform/Frends.LDAP/actions/workflows/MoveUser_test_on_main.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.LDAP/actions/workflows/MoveUser_test_on_main.yml)
+[![Build status](https://github.com/FrendsPlatform/Frends.LDAP/actions/workflows/MoveUser.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.LDAP/actions/workflows/MoveUser.yml)
 ![Coverage](https://app-github-custom-badges.azurewebsites.net/Badge?key=FrendsPlatform/Frends.LDAP/Frends.LDAP.MoveUser|main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
