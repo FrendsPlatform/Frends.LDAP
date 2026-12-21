@@ -1,0 +1,34 @@
+name: MoveUser
+
+# contents: write is needed for the release; the pipeline lowers it to read for every job except release.
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - 'Frends.LDAP.MoveUser/**'
+      - '.github/workflows/MoveUser.yml'
+  workflow_dispatch:
+    inputs:
+      workflow_mode:
+        description: 'Workflow mode: "work" builds, tests and publishes to the TEST feed, "main" builds, tests, publishes to the MAIN feed and creates a GitHub release, "release" builds (test are skipped), publishes to the MAIN feed and creates a GitHub release. "main" and "release" can be run only from the default branch.'
+        type: choice
+        required: true
+        default: work
+        options:
+          - work
+          - main
+          - release
+
+jobs:
+  pipeline:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      # Empty on push; the pipeline then derives the mode from the branch (default branch -> main, otherwise work).
+      workflow_mode: ${{ inputs.workflow_mode }}
+      # Linux only: the integration tests start an LDAP server with Testcontainers, which needs Linux containers.
+      os: lin
+      workdir: Frends.LDAP.MoveUser
+    # Org secrets/vars (BADGE_SERVICE_API_KEY, FSP_*) are read by the pipeline.
+    secrets: inherit
