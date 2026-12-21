@@ -29,7 +29,6 @@ jobs:
       workflow_mode: ${{ inputs.workflow_mode }}
       # Linux only: the integration tests start an LDAP server with Testcontainers, which needs Linux containers.
       os: lin
-      use_frends_sources: true
       workdir: Frends.LDAP.MoveUser
     # Org secrets/vars (BADGE_SERVICE_API_KEY, FSP_*) are read by the pipeline.
     secrets: inherit
